@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../screen/cart/card_screen.dart';
 
 class CardIcons extends StatelessWidget {
-  const CardIcons({super.key});
+  final int itemCount;
+  const CardIcons({super.key, required this.itemCount});
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +31,9 @@ class CardIcons extends StatelessWidget {
             ),
             alignment: Alignment.center,
             child: Text(
-              "5",
+              '$itemCount',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white, fontSize: 10),
+              style: TextStyle(color: Colors.white, fontSize: 12),
             ),
           ),
         ),

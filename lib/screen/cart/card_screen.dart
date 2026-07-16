@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:river_pod_project/providers/products_provider.dart';
+import '../../providers/cart_providers/cart_providers.dart';
 
 class CardScreen extends ConsumerStatefulWidget {
   const CardScreen({super.key});
@@ -10,11 +10,10 @@ class CardScreen extends ConsumerStatefulWidget {
 }
 
 class _CardScreenState extends ConsumerState<CardScreen> {
-
-
   @override
   Widget build(BuildContext context) {
-    final cardProducts = ref.watch(reducedProductsProvider);
+    final cardProducts = ref.watch(cartProvider);
+    final total = ref.watch(cartTotalProvider);
 
     return Scaffold(
       appBar: AppBar(title: Text("Your Card")),
@@ -28,20 +27,35 @@ class _CardScreenState extends ConsumerState<CardScreen> {
                   padding: EdgeInsets.only(top: 10, bottom: 10),
                   child: Row(
                     children: [
-                      Icon(Icons.picture_as_pdf, size: 50),
-                      Text(
-                        p.name,
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                      const Icon(Icons.picture_as_pdf, size: 50),
+                      const SizedBox(width: 10),
+
+                      Expanded(
+                        child: Text(
+                          p.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ),
-                      Expanded(child: SizedBox()),
+
+                      const SizedBox(width: 10),
+
                       Text(
                         "${p.price} \$",
-                        style: TextStyle(color: Colors.green, fontSize: 14),
+                        style: const TextStyle(
+                          color: Colors.green,
+                          fontSize: 14,
+                        ),
                       ),
                     ],
                   ),
                 );
               }).toList(),
+            ),
+            Text(
+              "Total: ${total.toStringAsFixed(2)} \$",
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
             ),
           ],
         ),

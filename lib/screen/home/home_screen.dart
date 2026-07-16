@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:river_pod_project/providers/products_provider.dart';
+import 'package:river_pod_project/providers/products_providers/products_provider.dart';
 
+import '../../providers/cart_providers/cart_providers.dart';
 import '../../shared/card_icons.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -10,11 +11,12 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final allproducts = ref.watch(productsProvider);
+    final cardProducts = ref.watch(cartProvider);
     return Scaffold(
       appBar: AppBar(
         centerTitle: false,
         title: const Text("Sale Products"),
-        actions: [CardIcons()],
+        actions: [CardIcons(itemCount: cardProducts.length)],
       ),
 
       body: Padding(
@@ -42,6 +44,7 @@ class HomeScreen extends ConsumerWidget {
                       allproducts[index].image,
                       height: 100,
                       width: 100,
+                      fit: BoxFit.cover,
                     )
                   else
                     Icon(Icons.picture_as_pdf, size: 100),
@@ -53,6 +56,24 @@ class HomeScreen extends ConsumerWidget {
                     "${allproducts[index].price}",
                     style: TextStyle(color: Colors.green, fontSize: 14),
                   ),
+                  if (cardProducts.contains(allproducts[index]))
+                    TextButton(
+                      onPressed: () {
+                        ref
+                            .read(cartProvider.notifier)
+                            .removeFromCart(allproducts[index]);
+                      },
+                      child: Text("Remove"),
+                    )
+                  else
+                    TextButton(
+                      onPressed: () {
+                        ref
+                            .read(cartProvider.notifier)
+                            .addToCart(allproducts[index]);
+                      },
+                      child: Text("Add to Cart"),
+                    ),
                 ],
               ),
             );

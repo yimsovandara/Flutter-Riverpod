@@ -8,6 +8,7 @@ void main() {
     await tester.pumpWidget(const MyApp());
 
     // Verify that the title is "Sale Products".
+    
     expect(find.text('Sale Products'), findsOneWidget);
 
     // Verify that "Product 1" (from our provider list) is displayed.
